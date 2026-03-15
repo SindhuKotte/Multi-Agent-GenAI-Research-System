@@ -1,0 +1,55 @@
+Title: Multi-Agent AI Systems — Architecture and Applications
+
+Overview
+Multi-agent systems (MAS) consist of multiple autonomous agents that interact
+and collaborate to solve problems that are beyond the capability of a single
+agent. In the context of generative AI, this means orchestrating specialized
+LLM-powered agents into a coordinated workflow.
+
+Key Architectural Patterns
+
+1. Hierarchical Orchestration
+   A coordinator agent decomposes tasks and delegates to specialized worker
+   agents. This pattern provides clear control flow and is easier to debug.
+   Example frameworks: LangGraph, Microsoft AutoGen.
+
+2. Peer-to-Peer Collaboration
+   Agents communicate directly with each other without a central coordinator.
+   This pattern is more flexible but harder to control.
+   Example: CrewAI role-based collaboration.
+
+3. Pipeline Architecture
+   Agents are arranged in a sequential pipeline where each agent's output
+   becomes the next agent's input. Simple to implement but lacks feedback loops.
+
+4. Graph-Based Workflows
+   Agents are nodes in a directed graph with conditional edges enabling dynamic
+   routing, loops, and parallel execution. LangGraph implements this pattern.
+
+Shared Memory in Multi-Agent Systems
+A critical component is the shared state or memory layer. Options include:
+- Typed dictionaries passed through the workflow graph
+- External key-value stores (Redis)
+- Vector databases for semantic memory
+- Conversation message history
+
+Common Agent Roles
+- Coordinator / Planner: task decomposition and orchestration
+- Researcher: information retrieval and summarization
+- Analyst: pattern recognition and insight generation
+- Reporter / Writer: structured output generation
+- Reviewer / Critic: quality assurance and feedback
+
+Challenges
+- Hallucination propagation across agents
+- Token cost management
+- Latency in multi-hop workflows
+- Debugging complex inter-agent interactions
+- State management across iterations
+
+Best Practices
+- Keep each agent focused on a single responsibility
+- Use structured output formats (JSON) for inter-agent communication
+- Implement maximum iteration safeguards
+- Add logging at every agent boundary
+- Use vector databases for grounding agents in factual data
